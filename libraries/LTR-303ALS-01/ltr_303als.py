@@ -29,7 +29,7 @@ import utime as time
 from machine import ExtInt
 
 
-class itl_303als():
+class ltr_303als():
     i2c_log = None
     i2c_dev = None
     i2c_addre = 0x29
@@ -137,7 +137,7 @@ def user_cb_test(light):
 
 if __name__ == "__main__":
     # GPIO32  GPIO8
-    als_dev = itl_303als(ExtInt.GPIO32, 100, user_cb_test, intr_output_mode=itl_303als.IRQ_FALLING)
+    als_dev = ltr_303als(ExtInt.GPIO32, 100, user_cb_test, intr_output_mode=ltr_303als.IRQ_FALLING)
     for i in range(20):
         print("test 1 ",i)
         print("read data:", als_dev.read())
