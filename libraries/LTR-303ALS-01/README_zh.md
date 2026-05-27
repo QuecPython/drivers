@@ -20,13 +20,13 @@
 
 ```python
 from machine import I2C, ExtInt
-import itl_303als
+import ltr_303als
 
 # 初始化I2C接口（使用I2C1标准模式）
 i2c = I2C(I2C.I2C1, I2C.STANDARD_MODE)
 
 # 初始化传感器（地址0x29，中断引脚GPIO32，下降沿触发，阈值100lux）
-als = itl_303als(i2c, 0x29, ExtInt.GPIO32, 100, itl_303als.IRQ_FALLING)
+als = ltr_303als(i2c, 0x29, ExtInt.GPIO32, 100, ltr_303als.IRQ_FALLING)
 ```
 
 ### 2. 基本功能使用
@@ -46,7 +46,7 @@ als.set_threshold(200)
 
 ```python
 # 配置中断触发模式（上升沿/下降沿）
-als.config_interrupt(itl_303als.IRQ_RISING)
+als.config_interrupt(ltr_303als.IRQ_RISING)
 
 # 设置中断持续条件（连续10次检测有效）
 als.set_persist(0x0A)
@@ -65,12 +65,12 @@ print(f"Calibrated threshold: {calibrated}")
 
 ## 类和方法参考
 
-### `itl_303als` 类
+### `ltr_303als` 类
 
 #### 构造函数
 
 ```python
-itl_303als(i2c_bus, i2c_addr=0x29, int_pin=None, threshold=100, int_mode=IRQ_FALLING)
+ltr_303als(i2c_bus, i2c_addr=0x29, int_pin=None, threshold=100, int_mode=IRQ_FALLING)
 ```
 
 - `i2c_bus`: I2C总线对象

@@ -24,13 +24,13 @@ Before using the LTR303ALS module, ensure proper hardware connections:
 
 ```python
 from machine import I2C, ExtInt
-import itl_303als
+import ltr_303als
 
 # Initialize I²C interface (standard mode on I2C1)
 i2c = I2C(I2C.I2C1, I2C.STANDARD_MODE)
 
 # Initialize sensor (address 0x29, interrupt on GPIO32, falling edge trigger, threshold 100 lux)
-als = itl_303als(i2c, 0x29, ExtInt.GPIO32, 100, itl_303als.IRQ_FALLING)
+als = ltr_303als(i2c, 0x29, ExtInt.GPIO32, 100, ltr_303als.IRQ_FALLING)
 ```
 
 ------
@@ -54,7 +54,7 @@ als.set_threshold(200)
 
 ```python
 # Configure interrupt trigger mode (rising/falling edge)
-als.config_interrupt(itl_303als.IRQ_RISING)
+als.config_interrupt(ltr_303als.IRQ_RISING)
 
 # Set interrupt persistence condition (trigger after 10 consecutive detections)
 als.set_persist(0x0A)
@@ -77,12 +77,12 @@ print(f"Calibrated Threshold: {calibrated}")
 
 ## Class and Method Reference
 
-### `itl_303als` Class
+### `ltr_303als` Class
 
 #### Constructor
 
 ```python
-itl_303als(i2c_bus, i2c_addr=0x29, int_pin=None, threshold=100, int_mode=IRQ_FALLING)
+ltr_303als(i2c_bus, i2c_addr=0x29, int_pin=None, threshold=100, int_mode=IRQ_FALLING)
 ```
 
 - `i2c_bus`: I²C bus object.

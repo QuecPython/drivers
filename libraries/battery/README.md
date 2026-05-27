@@ -1,6 +1,6 @@
 # Battery Module User Guide
 
-[[中文](./README-zh.md)]
+[[中文](./README_zh.md)]
 
 ## Introduction
 
